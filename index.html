@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chalé Alto da Boa Vista | Refúgio Exclusivo em Brasília</title>
+    
+    <!-- Fontes Premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Paleta de Cores e Variáveis */
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #b5952f;
+            --dark-green: #1A2E24;
+            --forest-green: #2C4A3B;
+            --text-light: #F8F9FA;
+            --text-dark: #212529;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-green);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Classes de Animação de Entrada */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-1 { transition-delay: 0.2s; }
+        .delay-2 { transition-delay: 0.4s; }
+        .delay-3 { transition-delay: 0.6s; }
+
+        /* CTA Button Global */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+            color: #fff;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            animation: pulse 2.5s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: url('https://images.unsplash.com/photo-1542718610-a1d656d1884c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(26, 46, 36, 0.4), rgba(26, 46, 36, 0.95));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-title);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: #ddd;
+        }
+
+        /* Tour Section (Comodos) */
+        .tour-section {
+            padding: 100px 20px;
+            background-color: var(--dark-green);
+        }
+
+        .tour-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .tour-header h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .tour-header p {
+            font-size: 1.2rem;
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tour-row {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto 100px auto;
+        }
+
+        .tour-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* CARROSSEL STYLES */
+        .carousel-container {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            background: #000;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            z-index: 0;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Carrossel Controls */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-btn.prev { left: 15px; }
+        .carousel-btn.next { right: 15px; }
+        
+        /* Indicadores (Bolinhas) */
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+
+        .tour-text {
+            flex: 1;
+            width: 100%; /* Ensure text block scales well */
+        }
+
+        .tour-text h3 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .tour-text h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .tour-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #bbb;
+            margin-bottom: 25px;
+        }
+
+        .amenities-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .amenities-list li {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            color: #eee;
+        }
+
+        .amenities-list li::before {
+            content: '✦';
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Prova Social / Reviews */
+        .social-proof {
+            padding: 120px 20px;
+            background-color: var(--forest-green);
+            text-align: center;
+            position: relative;
+        }
+
+        .social-proof::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100px;
+            background: linear-gradient(to bottom, var(--dark-green), transparent);
+        }
+
+        .social-proof h2 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .social-proof > p {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 60px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card::after {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: var(--font-title);
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.1);
+            z-index: 0;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #91751d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            color: #fff;
+        }
+
+        .reviewer-info h4 { font-size: 1.2rem; color: #fff; margin-bottom: 3px; }
+        .reviewer-info span { font-size: 0.85rem; color: #aaa; }
+        
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #ddd;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Final */
+        .cta-section {
+            padding: 120px 20px;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(26, 46, 36, 0.9);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .tour-row, .tour-row.reverse {
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 80px;
+            }
+            .carousel-container { 
+                width: 100%; 
+                height: 350px; 
+                flex: none; /* FIX: Evita que o carrossel colapse em telas menores */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .amenities-list { grid-template-columns: 1fr; }
+            .tour-header h2, .social-proof h2, .cta-content h2 { font-size: 2.5rem; }
+            .carousel-container { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-tagline reveal">Chalés Alto da Boa Vista</span>
+            <h1 class="hero-title reveal delay-1">Um Santuário de Romance e Natureza.</h1>
+            <p class="hero-subtitle reveal delay-2">Fuja da rotina e conecte-se com quem você ama em um chalé exclusivo, com ofurô privativo e vista panorâmica, a apenas 35km de Brasília.</p>
+            <div class="reveal delay-3">
+                <a href="https://www.airbnb.com.br/rooms/1310370801510349678" target="_blank" class="cta-button">Verificar Disponibilidade</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOUR SECTION (CÔMODOS) -->
+    <section class="tour-section" id="tour">
+        <div class="tour-header reveal">
+            <h2>Conheça Cada Detalhe</h2>
+            <p>Descubra os ambientes projetados exclusivamente para proporcionar o máximo de conforto, luxo e aconchego para você e seu amor.</p>
+        </div>
+
+        <!-- Sala de Estar -->
+        <div class="tour-row reveal">
+            <div class="carousel-container">
+                <!-- Adicione mais divs com a classe 'carousel-slide' para mais imagens -->
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 2"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 3"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Sala de Estar</h3>
+                <p>O coração do chalé. Com um design marcante em A-Frame e acabamento em madeira, é o lugar perfeito para relaxar, tomar um vinho e aproveitar a companhia.</p>
+                <ul class="amenities-list">
+                    <li>Sofá aconchegante</li>
+                    <li>Smart TV e Sistema de Som</li>
+                    <li>Rede de descanso interna</li>
+                    <li>Ar-condicionado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Cozinha Completa -->
+        <div class="tour-row reverse reveal">
+            <div class="carousel-container">
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1556909211-36987daf7b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 2"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 3"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Cozinha Completa</h3>
+                <p>Liberte o chef que há em você. Uma cozinha moderna, equipada com tudo que você precisa para preparar desde um café da manhã revigorante até um jantar romântico inesquecível.</p>
+                <ul class="amenities-list">
+                    <li>Fogão e Forno</li>
+                    <li>Cafeteira e Chaleira Elétrica</li>
+                    <li>Geladeira</li>
+                    <li>Utensílios completos e Assadeira</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Área de Jantar -->
+        <div class="tour-row reveal">
+            <div class="carousel-container">
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1574845115206-8968fb7925e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mesa de Jantar 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mesa de Jantar 2"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Área de Jantar</h3>
+                <p>Brindes memoráveis merecem o cenário ideal. Desfrute de suas refeições em uma belíssima mesa de madeira rústica, cercados por janelas que integram a natureza ao ambiente.</p>
+                <ul class="amenities-list">
+                    <li>Mesa de jantar rústica</li>
+                    <li>Taças de vinho prontas</li>
+                    <li>Cesta de café da manhã</li>
+                    <li>Ambiente climatizado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quarto -->
+        <div class="tour-row reverse reveal">
+            <div class="carousel-container">
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1618220179428-22790b46a0eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quarto Foto 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1558211583-d26f610c1eb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quarto Foto 2"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Quarto Exclusivo</h3>
+                <p>Desperte com a luz da manhã e o canto dos pássaros. Localizado estrategicamente para oferecer a melhor vista, o quarto é um verdadeiro santuário de descanso.</p>
+                <ul class="amenities-list">
+                    <li>Cama Queen size premium</li>
+                    <li>Cobertores e travesseiros extras</li>
+                    <li>Mosquiteiro elegante</li>
+                    <li>Cabides e organização</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Banheiro -->
+        <div class="tour-row reveal">
+            <div class="carousel-container">
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Banheiro Foto 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Banheiro Foto 2"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Banheiro Completo</h3>
+                <p>Design moderno aliado a toques rústicos. Um espaço pensado para o seu cuidado pessoal, oferecendo amenities de qualidade para renovar suas energias após um dia na natureza.</p>
+                <ul class="amenities-list">
+                    <li>Chuveiro com água quente</li>
+                    <li>Secador de cabelo</li>
+                    <li>Xampu e Condicionador</li>
+                    <li>Gel e sabonete para o corpo</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Exterior e Ofurô -->
+        <div class="tour-row reverse reveal">
+            <div class="carousel-container">
+                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 1"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 2"></div>
+                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 3"></div>
+                <button class="carousel-btn prev">&#10094;</button>
+                <button class="carousel-btn next">&#10095;</button>
+                <div class="carousel-dots"></div>
+            </div>
+            <div class="tour-text">
+                <h3>Deck e Exterior</h3>
+                <p>O ponto alto da sua estadia. Mergulhe no ofurô aquecido enquanto contempla a vastidão verde do cerrado. A área externa é o seu mirante particular.</p>
+                <ul class="amenities-list">
+                    <li>Ofurô luxuoso no deck</li>
+                    <li>Espreguiçadeiras para relaxar</li>
+                    <li>Lareira externa e Churrasqueira</li>
+                    <li>Chuveiro externo refrescante</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SOCIAL PROOF (Avaliações Reais) -->
+    <section class="social-proof">
+        <h2 class="reveal">Experiências Reais. Avaliação 5.0.</h2>
+        <p class="reveal delay-1">Não acredite apenas em nós. Veja o que casais que já se hospedaram aqui têm a dizer.</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="avatar">G</div>
+                    <div class="reviewer-info">
+                        <h4>Guilherme</h4>
+                        <span>maio de 2026</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Como prometido um local que permite momentos especiais. Tudo organizado e muito aconchegante. E que vista do mezanino! Foi uma experiência maravilhosa! Só lamento de..."</p>
+            </div>
+
+            <div class="review-card reveal delay-1">
+                <div class="review-header">
+                    <div class="avatar">IC</div>
+                    <div class="reviewer-info">
+                        <h4>Isabella Cristyna</h4>
+                        <span>3 semanas atrás</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Ótimo lugar para fugir da correria do dia a dia, silencioso, aconchegante. Fomos atendidos muito bem pela Simone, que deixou..."</p>
+            </div>
+
+            <div class="review-card reveal delay-2">
+                <div class="review-header">
+                    <div class="avatar">C</div>
+                    <div class="reviewer-info">
+                        <h4>Cristiane</h4>
+                        <span>maio de 2026</span>
+                    </div>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Ficamos extremamente encantados com o local, superou nossas expectativas, mega aconchegante, super limpinho. Lugar apropriado para casais. Amei os bilhetinhos com noss..."</p>
+            </div>
+            <!-- Pode adicionar os outros reviews aqui, resumi para manter limpo -->
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta-section">
+        <div class="cta-content reveal">
+            <h2>Sua Próxima Memória Inesquecível Começa Aqui</h2>
+            <p>A agenda do chalé é muito concorrida e os finais de semana se esgotam com meses de antecedência. Garanta agora a sua data para celebrar o amor.</p>
+            <a href="https://www.airbnb.com.br/rooms/1310370801510349678" target="_blank" class="cta-button">Reservar Pelo Airbnb</a>
+        </div>
+    </section>
+
+    <!-- SCRIPT DE ANIMAÇÃO E CARROSSEL -->
+    <script>
+        // Animação de Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 120; 
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("load", reveal);
+        window.addEventListener("scroll", reveal);
+
+        // Lógica dos Carrosséis
+        document.querySelectorAll('.carousel-container').forEach(container => {
+            const slides = container.querySelectorAll('.carousel-slide');
+            const btnPrev = container.querySelector('.prev');
+            const btnNext = container.querySelector('.next');
+            const dotsContainer = container.querySelector('.carousel-dots');
+            let currentIndex = 0;
+
+            // Criar bolinhas (dots) indicadoras dinamicamente
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = container.querySelectorAll('.dot');
+
+            function updateDots(index) {
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[index].classList.add('active');
+            }
+
+            function goToSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (index + slides.length) % slides.length;
+                slides[currentIndex].classList.add('active');
+                updateDots(currentIndex);
+            }
+
+            btnPrev.addEventListener('click', () => goToSlide(currentIndex - 1));
+            btnNext.addEventListener('click', () => goToSlide(currentIndex + 1));
+        });
+    </script>
+</body>
+</html>
