@@ -11,12 +11,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <style>
-        /* Paleta de Cores e Variáveis */
+        /* Paleta de Cores e Variáveis (Atualizado para Tons Amadeirados e Luzes) */
         :root {
             --gold: #D4AF37;
             --gold-hover: #b5952f;
-            --dark-green: #1A2E24;
-            --forest-green: #2C4A3B;
+            --dark-wood: #2A1C14; /* Tom escuro de madeira (Fundo Principal) */
+            --warm-wood: #472D1E; /* Tom médio/quente de madeira */
+            --light-wood: #8B5A33; /* Tom claro para pequenos reflexos */
             --text-light: #F8F9FA;
             --text-dark: #212529;
             --glass-bg: rgba(255, 255, 255, 0.05);
@@ -34,7 +35,13 @@
 
         body {
             font-family: var(--font-body);
-            background-color: var(--dark-green);
+            background-color: var(--dark-wood);
+            /* Efeito de luzes suaves de fundo que não ofuscam as imagens */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(139, 90, 51, 0.06) 0%, transparent 60%);
+            background-attachment: fixed;
             color: var(--text-light);
             overflow-x: hidden;
         }
@@ -101,7 +108,8 @@
         .hero-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to bottom, rgba(26, 46, 36, 0.4), rgba(26, 46, 36, 0.95));
+            /* Overlay ajustado para amadeirado */
+            background: linear-gradient(to bottom, rgba(42, 28, 20, 0.5), rgba(42, 28, 20, 0.95));
             z-index: 1;
         }
 
@@ -139,7 +147,7 @@
         /* Tour Section (Comodos) */
         .tour-section {
             padding: 100px 20px;
-            background-color: var(--dark-green);
+            background-color: transparent; /* Permite ver o fundo amadeirado com luzes */
         }
 
         .tour-header {
@@ -262,7 +270,7 @@
 
         .tour-text {
             flex: 1;
-            width: 100%; /* Ensure text block scales well */
+            width: 100%;
         }
 
         .tour-text h3 {
@@ -315,16 +323,17 @@
         /* Prova Social / Reviews */
         .social-proof {
             padding: 120px 20px;
-            background-color: var(--forest-green);
+            background-color: var(--warm-wood);
             text-align: center;
             position: relative;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
         }
 
         .social-proof::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; height: 100px;
-            background: linear-gradient(to bottom, var(--dark-green), transparent);
+            background: linear-gradient(to bottom, var(--dark-wood), transparent);
         }
 
         .social-proof h2 {
@@ -349,7 +358,7 @@
         }
 
         .review-card {
-            background: var(--glass-bg);
+            background: rgba(0, 0, 0, 0.2);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             padding: 40px 30px;
@@ -367,14 +376,14 @@
             right: 20px;
             font-family: var(--font-title);
             font-size: 8rem;
-            color: rgba(212, 175, 55, 0.1);
+            color: rgba(212, 175, 55, 0.05);
             z-index: 0;
         }
 
         .review-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-            background: rgba(255,255,255,0.08);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            background: rgba(0, 0, 0, 0.3);
         }
 
         .review-header {
@@ -419,6 +428,80 @@
             z-index: 1;
         }
 
+        /* Informações Importantes (Regras, Horários, Cancelamento) */
+        .info-section {
+            padding: 100px 20px;
+            background-color: transparent;
+            text-align: center;
+            position: relative;
+        }
+
+        .info-section h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 60px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: left;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .info-card h4 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-family: var(--font-title);
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-card li::before {
+            content: '✦';
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+        
+        .info-card p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
         /* CTA Final */
         .cta-section {
             padding: 120px 20px;
@@ -431,7 +514,7 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(26, 46, 36, 0.9);
+            background: rgba(42, 28, 20, 0.9); /* Sombra Amadeirada */
         }
 
         .cta-content {
@@ -465,14 +548,14 @@
             .carousel-container { 
                 width: 100%; 
                 height: 350px; 
-                flex: none; /* FIX: Evita que o carrossel colapse em telas menores */
+                flex: none; 
             }
         }
 
         @media (max-width: 768px) {
             .hero-title { font-size: 3rem; }
             .amenities-list { grid-template-columns: 1fr; }
-            .tour-header h2, .social-proof h2, .cta-content h2 { font-size: 2.5rem; }
+            .tour-header h2, .social-proof h2, .cta-content h2, .info-section h2 { font-size: 2.5rem; }
             .carousel-container { height: 280px; }
         }
     </style>
@@ -502,10 +585,9 @@
         <!-- Sala de Estar -->
         <div class="tour-row reveal">
             <div class="carousel-container">
-                <!-- Adicione mais divs com a classe 'carousel-slide' para mais imagens -->
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 2"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sala de Estar Foto 3"></div>
+                <div class="carousel-slide active"><img src="img/sala1.avif" alt="Sala de Estar Foto 1"></div>
+                <div class="carousel-slide"><img src="img/sala2.avif" alt="Sala de Estar Foto 2"></div>
+                <div class="carousel-slide"><img src="img/sala3.avif" alt="Sala de Estar Foto 3"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -525,9 +607,9 @@
         <!-- Cozinha Completa -->
         <div class="tour-row reverse reveal">
             <div class="carousel-container">
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1556910103-1c02745a872f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1556909211-36987daf7b4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 2"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1556912173-3bb406ef7e77?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cozinha Foto 3"></div>
+                <div class="carousel-slide active"><img src="img/cozinha1.avif" alt="Cozinha Foto 1"></div>
+                <div class="carousel-slide"><img src="img/cozinha2.avif" alt="Cozinha Foto 2"></div>
+                <div class="carousel-slide"><img src="img/cozinha3.avif" alt="Cozinha Foto 3"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -547,8 +629,8 @@
         <!-- Área de Jantar -->
         <div class="tour-row reveal">
             <div class="carousel-container">
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1574845115206-8968fb7925e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mesa de Jantar 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mesa de Jantar 2"></div>
+                <div class="carousel-slide active"><img src="img/jantar1.avif" alt="Mesa de Jantar 1"></div>
+                <div class="carousel-slide"><img src="img/jantar2.avif" alt="Mesa de Jantar 2"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -568,8 +650,8 @@
         <!-- Quarto -->
         <div class="tour-row reverse reveal">
             <div class="carousel-container">
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1618220179428-22790b46a0eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quarto Foto 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1558211583-d26f610c1eb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quarto Foto 2"></div>
+                <div class="carousel-slide active"><img src="img/quarto1.avif" alt="Quarto Foto 1"></div>
+                <div class="carousel-slide"><img src="img/quarto 2.avif" alt="Quarto Foto 2"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -589,8 +671,8 @@
         <!-- Banheiro -->
         <div class="tour-row reveal">
             <div class="carousel-container">
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Banheiro Foto 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Banheiro Foto 2"></div>
+                <div class="carousel-slide active"><img src="img/banheiro1.avif" alt="Banheiro Foto 1"></div>
+                <div class="carousel-slide"><img src="img/banheiro2.avif" alt="Banheiro Foto 2"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -610,9 +692,9 @@
         <!-- Exterior e Ofurô -->
         <div class="tour-row reverse reveal">
             <div class="carousel-container">
-                <div class="carousel-slide active"><img src="https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 1"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 2"></div>
-                <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Exterior Foto 3"></div>
+                <div class="carousel-slide active"><img src="img/exterior1.avif" alt="Exterior Foto 1"></div>
+                <div class="carousel-slide"><img src="img/exterior2.webp" alt="Exterior Foto 2"></div>
+                <div class="carousel-slide"><img src="img/exterior3.avif" alt="Exterior Foto 3"></div>
                 <button class="carousel-btn prev">&#10094;</button>
                 <button class="carousel-btn next">&#10095;</button>
                 <div class="carousel-dots"></div>
@@ -672,7 +754,42 @@
                 <div class="review-stars">★★★★★</div>
                 <p class="review-text">"Ficamos extremamente encantados com o local, superou nossas expectativas, mega aconchegante, super limpinho. Lugar apropriado para casais. Amei os bilhetinhos com noss..."</p>
             </div>
-            <!-- Pode adicionar os outros reviews aqui, resumi para manter limpo -->
+        </div>
+    </section>
+
+    <!-- INFORMAÇÕES IMPORTANTES (Adicionadas) -->
+    <section class="info-section">
+        <h2 class="reveal">O Que Você Precisa Saber</h2>
+        <div class="info-grid">
+            
+            <div class="info-card reveal">
+                <h4>Como Chegar & Horários</h4>
+                <ul>
+                    <li><strong>Estacionamento:</strong> Gratuito no local.</li>
+                    <li><strong>Check-in:</strong> Entre 15:00 e 22:00.</li>
+                    <li><strong>Checkout:</strong> Às 12:00.</li>
+                </ul>
+            </div>
+
+            <div class="info-card reveal delay-1">
+                <h4>Regras da Casa</h4>
+                <ul>
+                    <li>Proibido fumar.</li>
+                    <li>Não são permitidas festas ou eventos.</li>
+                    <li>Não é permitido animais de estimação.</li>
+                </ul>
+            </div>
+
+            <div class="info-card reveal delay-2">
+                <h4>Preços e Disponibilidade</h4>
+                <p>Hospedagem por <strong>Simone Carvalho</strong>.</p>
+                <ul>
+                    <li>Ganhe <strong>30% de desconto</strong> em estadias com mais de uma semana.</li>
+                    <li>Disponível para <strong>11 a 12 de ago.</strong> (Reserve logo!)</li>
+                    <li><strong>Cancelamento:</strong> Reembolso integral até 5 dias antes do check-in. Depois disso (antes do check-in), 50% de reembolso menos a primeira noite e a taxa.</li>
+                </ul>
+            </div>
+
         </div>
     </section>
 
@@ -687,7 +804,6 @@
 
     <!-- SCRIPT DE ANIMAÇÃO E CARROSSEL -->
     <script>
-        // Animação de Scroll
         function reveal() {
             var reveals = document.querySelectorAll(".reveal");
             for (var i = 0; i < reveals.length; i++) {
@@ -703,7 +819,6 @@
         window.addEventListener("load", reveal);
         window.addEventListener("scroll", reveal);
 
-        // Lógica dos Carrosséis
         document.querySelectorAll('.carousel-container').forEach(container => {
             const slides = container.querySelectorAll('.carousel-slide');
             const btnPrev = container.querySelector('.prev');
@@ -711,7 +826,6 @@
             const dotsContainer = container.querySelector('.carousel-dots');
             let currentIndex = 0;
 
-            // Criar bolinhas (dots) indicadoras dinamicamente
             slides.forEach((_, index) => {
                 const dot = document.createElement('div');
                 dot.classList.add('dot');
